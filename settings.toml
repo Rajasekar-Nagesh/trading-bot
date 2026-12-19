@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------
+# EMA-crossover bot settings (trades through OpenAlgo -> Groww).
+# Edit this file, not the code. Secrets go in .env, never here.
+# ---------------------------------------------------------------
+
+# "dry"  = works out signals and logs what it WOULD do. Sends nothing.
+# "live" = sends orders to your OpenAlgo server. If OpenAlgo's Analyzer
+#          mode is ON they are simulated there; if it is OFF they go to Groww.
+#          Live also needs LIVE_TRADING_CONFIRM=YES in .env.
+mode = "dry"
+
+# Name OpenAlgo shows for this bot's orders.
+strategy_name = "EMA_Crossover"
+
+# NSE stocks to watch (NSE trading symbols).
+watchlist = [
+  "RELIANCE", "TCS", "HDFCBANK", "INFY", "ICICIBANK",
+  "ITC", "LT", "SBIN", "BHARTIARTL", "HINDUNILVR",
+]
+
+[strategy]
+# Daily candles. Buy when the fast EMA closes above the slow EMA,
+# sell when it closes back below (or the stop-loss hits).
+fast_ema = 20
+slow_ema = 50
+# Only buy if price is also above this long-term EMA (trend filter). 0 = off.
+trend_ema = 200
+# Exit if price falls this far below the bot's buy price.
+stop_loss_pct = 8.0
+
+[risk]
+# Rupees per new position. Delivery (CNC) only, no leverage.
+capital_per_trade = 10000
+# Never hold more than this many bot positions at once.
+max_open_positions = 5
+# Never send more than this many orders in one run.
+max_orders_per_run = 6
+# No new buys today once the bot's realised loss today is worse than this (rupees).
+max_daily_loss = 3000
+# If this file exists in the bot folder, the bot does nothing. `touch STOP` to halt.
+kill_switch_file = "STOP"
+
+[backtest]
+start = "2021-01-01"
+end = ""            # blank = today
+starting_cash = 100000
+# Estimated cost per side, in percent: brokerage + STT + exchange fees +
+# stamp duty + slippage. Check a Groww contract note and adjust.
+cost_pct_per_side = 0.20

@@ -1,0 +1,8 @@
+.env
+.venv/
+logs/
+bot_state.json
+dry_state.json
+STOP
+__pycache__/
+.pytest_cache/
